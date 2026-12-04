@@ -1,0 +1,34 @@
+import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import { errorHandler } from "./middleware/errorHandler.js";
+import authRoutes from "./modules/auth/routes.js";
+import vehiclesRoutes from "./modules/vehicles/routes.js";
+import driversRoutes from "./modules/drivers/routes.js";
+import tripsRoutes from "./modules/trips/routes.js";
+import maintenanceRoutes from "./modules/maintenance/routes.js";
+import fuelRoutes from "./modules/fuel/routes.js";
+import expensesRoutes from "./modules/expenses/routes.js";
+import dashboardRoutes from "./modules/dashboard/routes.js";
+import reportsRoutes from "./modules/reports/routes.js";
+const app = express();
+const port = process.env.PORT ?? 4000;
+app.use(cors({ origin: true, credentials: true }));
+app.use(express.json());
+app.use(cookieParser());
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
+app.use("/api/auth", authRoutes);
+app.use("/api/vehicles", vehiclesRoutes);
+app.use("/api/drivers", driversRoutes);
+app.use("/api/trips", tripsRoutes);
+app.use("/api/maintenance", maintenanceRoutes);
+app.use("/api/fuel", fuelRoutes);
+app.use("/api/expenses", expensesRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/reports", reportsRoutes);
+app.use(errorHandler);
+app.listen(port, () => {
+  console.log(`API listening on port ${port}`);
+});
